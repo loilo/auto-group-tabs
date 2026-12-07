@@ -28,7 +28,7 @@ export async function saveGroupConfigurations(groups: GroupConfiguration[]) {
   }
 
   // In browser environment (dev, testing), don't use compression
-  const shouldCompress = typeof chrome.storage !== 'undefined'
+  const shouldCompress = typeof globalThis.chrome?.storage !== 'undefined'
 
   // Since 0.0.19, groups are serialized and compressed to avoid storage size limits
   // There has been an oversight that led to this function being uncompressed,

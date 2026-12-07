@@ -6,7 +6,7 @@ function _useReadonlyChromeWindows() {
   const lastCreated = ref<chrome.windows.Window | undefined>(undefined)
   const lastRemoved = ref<number | undefined>(undefined)
 
-  if (typeof chrome.windows !== 'undefined') {
+  if (typeof globalThis.chrome?.windows !== 'undefined') {
     chrome.windows
       .getAll()
       .then(queriedWindows => {

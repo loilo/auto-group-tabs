@@ -6,7 +6,7 @@ export async function readStorage(
   key: string,
   storage: chrome.storage.AreaName,
 ) {
-  if (typeof chrome.storage === 'undefined') {
+  if (typeof globalThis.chrome?.storage === 'undefined') {
     const result = window.localStorage.getItem(key)
     return result ? JSON.parse(result) : undefined
   } else {
@@ -28,7 +28,7 @@ export function watchStorage<T = any>(
   callback: WatchStorageCallback<T>,
   storage: chrome.storage.AreaName = 'sync',
 ) {
-  if (typeof chrome.storage === 'undefined') {
+  if (typeof globalThis.chrome?.storage === 'undefined') {
     const handler = (event: StorageEvent) => {
       if (event.storageArea !== window.localStorage) return
       if (event.key !== key) return
@@ -71,7 +71,7 @@ export async function writeStorage<T = any>(
   storage: chrome.storage.AreaName = 'sync',
 ) {
   return await new Promise<void>(resolve => {
-    if (typeof chrome.storage === 'undefined') {
+    if (typeof globalThis.chrome?.storage === 'undefined') {
       const oldValue = window.localStorage.getItem(key)
       const newValue = JSON.stringify(value)
 

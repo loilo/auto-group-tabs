@@ -10,7 +10,7 @@ function _useReadonlyChromeTabGroups() {
   const lastUpdated = ref<chrome.tabGroups.TabGroup | undefined>(undefined)
   const lastRemoved = ref<chrome.tabGroups.TabGroup | undefined>(undefined)
 
-  if (typeof chrome.tabGroups !== 'undefined') {
+  if (typeof globalThis.chrome?.tabGroups !== 'undefined') {
     const chromeWindows = useReadonlyChromeWindows()
 
     whenever(chromeWindows.loaded, async () => {
