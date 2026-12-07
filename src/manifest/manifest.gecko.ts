@@ -2,6 +2,10 @@ import baseManifest from './manifest.base.ts'
 
 export default {
   ...baseManifest,
+  options_ui: {
+    ...baseManifest.options_ui,
+    open_in_tab: true,
+  },
   background: {
     scripts: ['background.js'],
   },

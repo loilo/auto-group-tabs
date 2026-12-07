@@ -217,6 +217,10 @@ onMounted(() => {
   </Layout>
 </template>
 
+<style>
+@import url('./v-resets.css');
+</style>
+
 <style scoped>
 .popup {
   display: flex;

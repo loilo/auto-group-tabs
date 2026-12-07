@@ -1,11 +1,8 @@
-import { createApp } from 'vue'
+import { createApp, defineAsyncComponent } from 'vue'
 import { createPinia } from 'pinia'
 import { createVuetify } from 'vuetify'
 import i18n from './setup/i18n'
 import colorNames from './setup/color-names'
-
-import Options from './Options.vue'
-import Popup from './Popup.vue'
 
 import { RawTranslation, Translation } from './util/types'
 import { isExtensionWorker } from './util/helpers'
@@ -31,11 +28,11 @@ async function main() {
   let appComponent: any
   switch (context) {
     case 'popup':
-      appComponent = Popup
+      appComponent = defineAsyncComponent(() => import('./Popup.vue'))
       break
 
     default:
-      appComponent = Options
+      appComponent = defineAsyncComponent(() => import('./Options.vue'))
       break
   }
 

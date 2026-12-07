@@ -87,4 +87,13 @@ onUnmounted(() => {
   z-index: 5;
   gap: 12px;
 }
+
+/* For the standalone options page in Firefox */
+@media (min-width: 450px) {
+  .dialog-actions,
+  .dialog-content {
+    width: 400px;
+    margin-inline: auto;
+  }
+}
 </style>

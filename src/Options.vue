@@ -289,84 +289,7 @@ onMounted(() => {
 </template>
 
 <style>
-:root {
-  --v-theme-overlay-multiplier: 2;
-}
-
-:where(*),
-:where(*)::before,
-:where(*)::after {
-  box-sizing: border-box;
-}
-
-:where(
-    button,
-    input:not(
-        :is([type='checkbox'], [type='radio'], [type='range'], [type='hidden'])
-      ),
-    select,
-    textarea
-  ) {
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  display: inline-flex;
-  align-items: center;
-  font: inherit;
-  line-height: 1;
-  letter-spacing: inherit;
-  word-spacing: inherit;
-  white-space: nowrap;
-  background: none;
-  color: inherit;
-  text-align: left;
-}
-
-:where(button, input:is([type='submit'], [type='button'])) {
-  cursor: pointer;
-}
-
-.v-field.v-field--variant-outlined {
-  &:is(.v-input--focused *) {
-    .v-label.v-field-label {
-      font-weight: 500;
-    }
-  }
-
-  .v-field__outline {
-    --v-field-border-width: 2px;
-
-    @media (min-resolution: 2dppx) {
-      --v-field-border-width: 1.5px;
-    }
-  }
-
-  &:not(.v-input--focused *) .v-field__outline {
-    --v-field-border-width: 0px;
-  }
-
-  .v-field__overlay {
-    background-color: rgb(var(--v-theme-text-field-background));
-  }
-}
-
-.v-selection-control.v-radio .v-icon {
-  --v-medium-emphasis-opacity: 1;
-}
-
-.v-btn {
-  text-transform: none;
-  letter-spacing: 0;
-
-  &.v-btn--size-default.v-btn--variant-text {
-    padding-inline: 8px;
-  }
-
-  &.v-btn--icon {
-    font-size: 1.2em;
-  }
-}
+@import url('./v-resets.css');
 </style>
 
 <style scoped>
@@ -412,5 +335,31 @@ onMounted(() => {
   margin-bottom: 8px;
   font-size: 13px;
   color: var(--dimmed);
+}
+
+/* For the standalone options page in Firefox */
+@media (min-width: 450px) {
+  :global(body) {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+
+  .bottom-buttons {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .initial-arrow {
+    position: fixed;
+    right: auto;
+    left: 50%;
+    margin-left: -75px;
+  }
+
+  :global(.v-toolbar__content) {
+    max-width: 400px;
+    margin-inline: auto;
+  }
 }
 </style>

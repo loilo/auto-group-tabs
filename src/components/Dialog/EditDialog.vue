@@ -357,4 +357,12 @@ function remove() {
     flex-shrink: 0;
   }
 }
+
+/* For the standalone options page in Firefox */
+@media (min-width: 450px) {
+  .preview {
+    width: auto;
+    margin-inline: calc(-1 * var(--body-padding));
+  }
+}
 </style>
